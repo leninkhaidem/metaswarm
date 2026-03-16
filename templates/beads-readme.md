@@ -24,10 +24,10 @@ bd show <issue-id>
 
 # Update issue status
 bd update <issue-id> --status in_progress
-bd update <issue-id> --status done
+bd close <issue-id> --reason "Done"
 
-# Sync with git remote
-bd sync
+# Commit BEADS database changes
+bd dolt commit
 ```
 
 ### Working with Issues

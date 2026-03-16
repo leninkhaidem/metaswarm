@@ -86,13 +86,17 @@ case "$PLATFORM" in
   gemini)
     write_instruction_file "gemini" "GEMINI.md" "$TEMPLATE_DIR/GEMINI-append.md" "$TEMPLATE_DIR/GEMINI.md"
     ;;
+  copilot)
+    write_instruction_file "copilot" "COPILOT.md" "$TEMPLATE_DIR/COPILOT-append.md" "$TEMPLATE_DIR/COPILOT.md"
+    ;;
   all)
     write_instruction_file "claude" "CLAUDE.md" "$TEMPLATE_DIR/CLAUDE-append.md" "$TEMPLATE_DIR/CLAUDE.md"
     write_instruction_file "codex" "AGENTS.md" "$TEMPLATE_DIR/AGENTS-append.md" "$TEMPLATE_DIR/AGENTS.md"
     write_instruction_file "gemini" "GEMINI.md" "$TEMPLATE_DIR/GEMINI-append.md" "$TEMPLATE_DIR/GEMINI.md"
+    write_instruction_file "copilot" "COPILOT.md" "$TEMPLATE_DIR/COPILOT-append.md" "$TEMPLATE_DIR/COPILOT.md"
     ;;
   *)
-    errors+=("Unknown platform: $PLATFORM (expected: claude, codex, gemini, or all)")
+    errors+=("Unknown platform: $PLATFORM (expected: claude, codex, gemini, copilot, or all)")
     ;;
 esac
 

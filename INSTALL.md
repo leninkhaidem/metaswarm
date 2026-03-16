@@ -1,6 +1,6 @@
 # Installation
 
-metaswarm works with Claude Code, Gemini CLI, and Codex CLI. Install for one platform or all three.
+metaswarm works with Claude Code, Gemini CLI, Codex CLI, and GitHub Copilot CLI. Install for one platform or all four.
 
 ## Claude Code (Plugin Marketplace)
 
@@ -39,6 +39,18 @@ Then in Codex CLI:
 $setup
 ```
 
+## GitHub Copilot CLI (Skills)
+
+```bash
+curl -sSL https://raw.githubusercontent.com/dsifry/metaswarm/main/.copilot/install.sh | bash
+```
+
+Then in GitHub Copilot CLI:
+
+```text
+$setup
+```
+
 ## Cross-Platform Installer
 
 Detect all installed CLIs and install metaswarm for each:
@@ -53,6 +65,7 @@ Or target a specific platform:
 npx metaswarm init --claude
 npx metaswarm init --codex
 npx metaswarm init --gemini
+npx metaswarm init --copilot
 ```
 
 After installing, set up your project:
@@ -63,17 +76,17 @@ npx metaswarm setup
 
 ## Platform Comparison
 
-| Feature | Claude Code | Gemini CLI | Codex CLI |
-|---|---|---|---|
-| Install method | Plugin marketplace | `gemini extensions install` | Clone + symlink |
-| Commands | `/start-task` | `/metaswarm:start-task` | `$start` |
-| Instruction file | `CLAUDE.md` | `GEMINI.md` | `AGENTS.md` |
-| Parallel agents | Full (`Task()`) | Experimental | Sequential only |
-| Setup command | `/setup` | `/metaswarm:setup` | `$setup` |
+| Feature | Claude Code | Gemini CLI | Codex CLI | GitHub Copilot CLI |
+|---|---|---|---|---|
+| Install method | Plugin marketplace | `gemini extensions install` | Clone + symlink | Clone + symlink |
+| Commands | `/start-task` | `/metaswarm:start-task` | `$start` | `$start` |
+| Instruction file | `CLAUDE.md` | `GEMINI.md` | `AGENTS.md` | `COPILOT.md` |
+| Parallel agents | Full (`Task()`) | Experimental | Sequential only | Sequential only |
+| Setup command | `/setup` | `/metaswarm:setup` | `$setup` | `$setup` |
 
 ## Prerequisites
 
-1. **One of**: Claude Code, Gemini CLI, or Codex CLI
+1. **One of**: Claude Code, Gemini CLI, Codex CLI, or GitHub Copilot CLI (`gh copilot`)
 2. **BEADS CLI** (`bd`) — Git-native issue tracking (recommended)
    ```bash
    curl -sSL https://raw.githubusercontent.com/steveyegge/beads/main/scripts/install.sh | bash
