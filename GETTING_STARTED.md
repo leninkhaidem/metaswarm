@@ -22,6 +22,11 @@ gemini extensions install https://github.com/dsifry/metaswarm.git
 curl -sSL https://raw.githubusercontent.com/dsifry/metaswarm/main/.codex/install.sh | bash
 ```
 
+**GitHub Copilot CLI:**
+```bash
+curl -sSL https://raw.githubusercontent.com/dsifry/metaswarm/main/.copilot/install.sh | bash
+```
+
 **All platforms at once:**
 ```bash
 npx metaswarm init
@@ -31,6 +36,7 @@ Then run setup in your project:
 - Claude Code: `/setup`
 - Gemini CLI: `/metaswarm:setup`
 - Codex CLI: `$setup`
+- GitHub Copilot CLI: `$setup`
 
 The setup skill detects your project's language, framework, test runner, and tools, then configures everything interactively.
 
@@ -40,6 +46,7 @@ Start your first task:
 - Claude Code: `/start-task`
 - Gemini CLI: `/metaswarm:start-task`
 - Codex CLI: `$start`
+- GitHub Copilot CLI: `$start`
 
 Verify it worked:
 

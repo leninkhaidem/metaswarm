@@ -1,11 +1,12 @@
 ---
 name: external-tools
-description: Delegate implementation and review tasks to external AI CLI tools (Codex, Gemini) with cross-model adversarial review
+description: Delegate implementation and review tasks to external AI CLI tools (Codex, Gemini, Copilot) with cross-model adversarial review
 auto_activate: false
 triggers:
   - "use external tools"
   - "delegate to codex"
   - "delegate to gemini"
+  - "delegate to copilot"
   - "cross-model review"
 ---
 
@@ -13,7 +14,7 @@ triggers:
 
 ## Purpose
 
-This skill delegates implementation and review tasks to external AI CLI tools (OpenAI Codex CLI, Google Gemini CLI), enabling cost savings through cheaper models and cross-model adversarial review that eliminates single-model blind spots. Three core principles govern every interaction: **one job per invocation** (an external tool implements OR reviews, never self-validates), **minimal permissions** (sandboxed execution scoped to the task's working directory with only the tool's own API key), and **the orchestrator verifies independently** (external tools report facts only, the orchestrator judges pass/fail).
+This skill delegates implementation and review tasks to external AI CLI tools (OpenAI Codex CLI, Google Gemini CLI, GitHub Copilot CLI), enabling cost savings through cheaper models and cross-model adversarial review that eliminates single-model blind spots. Three core principles govern every interaction: **one job per invocation** (an external tool implements OR reviews, never self-validates), **minimal permissions** (sandboxed execution scoped to the task's working directory with only the tool's own API key), and **the orchestrator verifies independently** (external tools report facts only, the orchestrator judges pass/fail).
 
 ---
 
@@ -25,8 +26,9 @@ This skill delegates implementation and review tasks to external AI CLI tools (O
 |------|---------|------|
 | OpenAI Codex CLI | `npm i -g @openai/codex` | API key or ChatGPT subscription |
 | Google Gemini CLI | `npm i -g @google/gemini-cli` | Google login (free 1K req/day) or API key |
+| GitHub Copilot CLI | `gh extension install github/gh-copilot` | GitHub auth (`gh auth login`) |
 
-Neither tool is strictly required. The skill adapts based on what is available (see Escalation Model below).
+No tool is strictly required. The skill adapts based on what is available (see Escalation Model below).
 
 ### Configuration
 
@@ -72,6 +74,9 @@ adapters/codex.sh health
 
 # Check Gemini
 adapters/gemini.sh health
+
+# Check Copilot
+adapters/copilot.sh health
 ```
 
 Returns JSON with `status: "ready|degraded|unavailable"`.

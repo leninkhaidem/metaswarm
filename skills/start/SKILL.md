@@ -451,14 +451,17 @@ bd label add <task-id> agent:failed
 bd label add <task-id> review:iteration-1
 ```
 
-### Sync Operations
+### Database Operations
 
 ```bash
-# Check sync status
-bd sync --status
+# Check database status
+bd dolt status
 
-# Pull updates from main
-bd sync --from-main
+# Pull updates from remote
+bd dolt pull
+
+# Commit database changes
+bd dolt commit
 
 # Export to JSONL
 bd export
@@ -757,17 +760,17 @@ bd doctor
 bd dep remove <task1> <task2>
 ```
 
-### BEADS Sync Issues
+### BEADS Database Issues
 
 ```bash
-# Check sync status
-bd sync --status
+# Check database status
+bd dolt status
 
 # Force export
 bd export
 
-# Pull from main
-bd sync --from-main
+# Pull from remote
+bd dolt pull
 ```
 
 ---
